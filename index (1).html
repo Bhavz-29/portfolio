@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run of Show · Bhavika R. Arora</title>
+<meta name="claude:search" content="A personal portfolio website styled like an event run-of-show and an all-access pass. Visitors flip a lanyard badge, step through a fashion-label launch with a follower-growth card, switch stage tabs for sports, fashion and live events, open ticket and invitation cards, and read a résumé page. Soft pastel colours, chunky rounded display type and handwritten notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, cheeky, confident: a field person who also does the spreadsheets.
+   IDEA: the site is a run of show, the minute-by-minute sheet every live event runs on, plus an all-access pass.
+   PICTURE: a swinging lanyard badge with her photo under a stage spotlight; pastel sticker shapes.
+   COLOUR and TYPE: butter, lilac, mint, blush, sky on cream; plum ink, one coral accent. Bagel Fat One + DM Sans + Caveat notes.
+   LAYOUT: cue-numbered sections, each a full-width pastel band; collage photos, case files. */
+:root{color-scheme:light;--bg:light-dark(#fffaf2,#1c1426);--ink:light-dark(#2b1d3a,#f6eefc);--soft:light-dark(#6d5d7e,#c9bbd8);--card:light-dark(#ffffff,#2a2036);--line:light-dark(#2b1d3a,#f6eefc);
+--butter:light-dark(#ffeaa6,#5a4a1f);--lilac:light-dark(#e3d8ff,#3d3160);--mint:light-dark(#cdf2de,#1f4535);--blush:light-dark(#ffd7e1,#5a2a3a);--sky:light-dark(#d4e8ff,#22385a);--coral:#ff6b5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:clamp(22px,2.4vw,28px)}
+h2 i,h1 i{font-style:normal}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.note{font-family:Caveat,cursive;font-size:24px;line-height:1.1;color:var(--soft)}
+.cue{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px;background:var(--card);border:2px solid var(--line);border-radius:99px;padding:4px 14px;margin-bottom:16px}
+.cue i{width:9px;height:9px;border-radius:50%;background:var(--coral);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+img{display:block;max-width:100%}.ph{border-radius:18px;border:2px solid var(--line);object-fit:cover;width:100%;height:100%;cursor:zoom-in;background:var(--lilac)}
+.btn{font:700 16px "DM Sans";border:2px solid var(--line);background:var(--ink);color:var(--bg);border-radius:99px;padding:12px 22px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;box-shadow:4px 4px 0 var(--coral);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--coral)}.btn.alt{background:var(--card);color:var(--ink)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Bagel Fat One";font-size:22px;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo span{color:var(--coral)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:14.5px;padding:8px 9px;border-radius:99px}
+.links a:hover{background:var(--butter)}
+@media(min-width:821px){nav .wrap{flex-wrap:nowrap}.links{flex:1 1 0;justify-content:flex-end}}
+@media(min-width:821px) and (max-width:1180px){nav .wrap{gap:10px}.links{gap:0}.links a{font-size:13.5px;padding:8px 7px}.logo{font-size:19px}nav .btn{padding:7px 14px!important}}
+@media(max-width:820px){.links{order:3;width:100%}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Run of Show<span>.</span></a>
+  <div class="links">
+    <a href="#plot">About</a><a href="#stages">Sport &amp; fashion</a><a href="#nights">Events</a><a href="#launch">Brand</a><a href="#offduty">Skills</a>
+  </div>
+  <a class="btn" href="#talk" style="padding:8px 18px;min-height:40px">Let's talk ✦</a>
+</div></nav>
+<div class="tick" aria-hidden="true"><div id="tk"></div></div>
+
+<style>
+.hero{position:relative;overflow:hidden;background:var(--lilac);border-bottom:2px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,70%) var(--y,40%),color-mix(in srgb,#fff 55%,transparent),transparent 65%);pointer-events:none;transition:background .1s}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;min-height:min(84vh,760px)}
+.hero h1{font-size:clamp(46px,7.4vw,96px)}
+.hero h1 em{font-style:normal;background:var(--butter);border:2px solid var(--line);border-radius:18px;padding:0 .18em;display:inline-block;transform:rotate(-2deg)}
+.lede{font-size:clamp(18px,1.8vw,21px);max-width:34em;margin:22px 0 28px}
+.here{display:inline-block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 14px;margin:20px 0 0;font-size:15px;box-shadow:4px 4px 0 var(--coral)}
+.rot{font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#2b1d3a;background:var(--butter);border:2px solid var(--line);border-radius:12px;padding:0 .35em;cursor:pointer;box-shadow:3px 3px 0 var(--coral);transition:transform .15s;display:inline;line-height:1.5}.rot:hover{transform:translate(-1px,-1px)}.rot.flip{animation:rflip .35s ease}@keyframes rflip{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}.rotn{display:block;font-family:Caveat,cursive;font-size:21px;color:var(--soft);margin-top:6px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.roles span{border:2px solid var(--line);border-radius:99px;padding:5px 14px;font-weight:500;font-size:15px;background:var(--card)}
+.roles span:nth-child(2){background:var(--mint)}.roles span:nth-child(3){background:var(--sky)}.roles span:nth-child(4){background:var(--blush)}
+.stage{position:relative;height:560px;display:flex;justify-content:center}
+.cord{position:absolute;top:-40px;left:50%;width:4px;height:120px;background:repeating-linear-gradient(var(--coral) 0 10px,var(--ink) 10px 20px);transform:translateX(-50%)}
+.pass{position:absolute;top:70px;width:min(300px,78vw);height:440px;perspective:1200px;transform-origin:50% -60px;animation:swing 4.5s ease-in-out infinite;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit}
+@keyframes swing{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.flip{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.pass.on .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--line);border-radius:22px;background:var(--card);box-shadow:8px 10px 0 var(--ink);overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.face.back{transform:rotateY(180deg);background:var(--butter);padding:26px 22px}
+.slot{width:56px;height:12px;border-radius:9px;border:2px solid var(--line);margin:12px auto 8px;background:var(--bg)}
+.aa{background:var(--coral);color:#fff;font-family:"Bagel Fat One";font-size:26px;text-align:center;padding:4px 0;letter-spacing:.02em}
+.pass .pic{height:210px;margin:12px 16px 8px;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.pass .pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pname{font-family:"Bagel Fat One";font-size:24px;padding:0 16px}
+.prole{padding:0 16px;font-size:14px;color:var(--soft)}
+.bar{margin:auto 16px 16px;height:30px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 7px,transparent 7px 11px)}
+.back h3{margin-bottom:12px}.back ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}.back li{margin-bottom:6px}
+.tap{position:absolute;bottom:4px;right:-6px;transform:rotate(-6deg)}
+.stk{position:absolute;border:2px solid var(--line);font-family:Caveat;font-size:22px;padding:6px 14px;border-radius:99px;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(3deg)}}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr;min-height:0;padding-top:12px}.stage{height:540px}}
+.tick{overflow:hidden;background:var(--ink);color:var(--bg);border-bottom:2px solid var(--line)}
+.tick div{display:flex;gap:40px;width:max-content;padding:12px 0;animation:mq 28s linear infinite;font-family:"Bagel Fat One";font-size:20px}
+.tick b{color:var(--butter);font-weight:400}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<header class="hero" id="top">
+  <div class="band wrap hgrid">
+    <div>
+      <div class="cue"><i></i>Cue 00 · House lights down</div>
+      <h1>Hi, I'm Bhavika. I make things happen <em>in real life.</em></h1>
+      <p class="here">📍 Here in Boston for my MS in Project Management at Northeastern · <b>Looking for a co-op (CPT) from January 2027</b></p>
+      <p class="lede">Professional yapper and the friend who turns a quick coffee into a two-hour plan. Will happily walk all of Boston for a good playlist and a better view. At work, that same energy turns into tight timelines, happy vendors and launches that land. My toxic trait? Believing one more checklist can fix literally anything 💅</p>
+      <div class="roles"><span>Experiential marketing</span><span>Live events</span><span>Brand marketing</span><span>Operations</span></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#stages">See my work</a></div>
+    </div>
+    <div class="stage">
+      <div class="cord"></div>
+      <button class="pass" id="pass" aria-label="All-access pass. Click to flip for quick facts">
+        <div class="flip">
+          <div class="face">
+            <div class="slot"></div>
+            <div class="aa">ALL ACCESS</div>
+            <div class="pic"><img src="suit.jpg" alt="Bhavika in a black suit"></div>
+            <div class="pname">Bhavika R. Arora</div>
+            <div class="prole">Crew · Ops · Marketing · Boston, MA</div>
+            <div class="bar"></div>
+          </div>
+          <div class="face back">
+            <h3>Field notes</h3>
+            <ul>
+              <li>Reads a venue layout faster than a menu</li>
+              <li>Speaks fluent client, vendor and broadcast crew</li>
+              <li>Can spot a missing accreditation pass from across the room</li>
+              <li>Risk Management badge holder, so Plan B is never an afterthought</li>
+              <li>Calm voice on the radio, even when the run sheet changes</li>
+            </ul>
+          </div>
+        </div>
+      </button>
+      <span class="note tap">tap the pass ↺</span>
+      <span class="stk" style="top:40px;left:0;background:var(--mint)">field person ✦</span>
+      <span class="stk" style="bottom:40px;left:0;background:var(--blush);animation-delay:-2s">always has a backup plan</span>
+    </div>
+  </div>
+</header>
+
+<style>
+#plot{background:var(--sky);border-block:2px solid var(--line)}
+.h3l{font-size:clamp(24px,3.2vw,44px);line-height:1.12}.h3l span{display:block}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.tl{list-style:none;margin:28px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:14px;top:8px;bottom:8px;border-left:3px dashed var(--line)}
+.tl li{position:relative;padding:0 0 24px 50px}
+.tl li::before{content:"";position:absolute;left:4px;top:5px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--c,var(--butter))}
+.tl b{display:block;font-size:18px}.tl small{color:var(--soft);font-size:14.5px}
+.bcard{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(20px,3vw,30px);box-shadow:8px 8px 0 var(--ink)}
+.bph{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.bph img{aspect-ratio:4/5}
+figcaption{font-family:Caveat;font-size:21px;margin-top:6px;color:var(--soft)}
+@media(max-width:860px){.plot{grid-template-columns:1fr}}
+</style>
+<section class="band" id="plot"><div class="wrap plot">
+  <div class="rv">
+    <div class="cue"><i></i>Cue 01 · The plot so far</div>
+    <h2 class="h3l"><span>Different degrees.</span><span>Different countries.</span><span>One plan.</span></h2>
+    <ol class="tl">
+      <li><b>Bachelor of Business Administration</b><small>IITM, New Delhi · 2019–2022</small></li>
+      <li style="--c:var(--blush)"><b>PG Diploma in Media, Marketing &amp; Events</b><small>Nest Academy of Event Management, Mumbai · 2022–2023</small></li>
+      <li style="--c:var(--lilac)"><b>MS in Project Management</b><small>Northeastern University, Boston · expected Dec 2027</small><span class="note" style="display:block;margin-top:8px;color:var(--coral)">Now chasing the American dream, one Gantt chart and one iced coffee in the snow at a time ☕❄</span></li>
+    </ol>
+  </div>
+  <div class="rv">
+    <div class="bcard">
+      <h3>The Boston chapter</h3>
+      <p style="margin:10px 0 0"><b>Open to a co-op (CPT) from January 2027.</b> New city, first snow, same energy. Next stop, a team in the US.</p>
+      <div class="bph"><img class="ph" src="snow.jpg" alt="Bhavika in the snow in a puffer jacket"><img class="ph" src="boston_fall.jpg" alt="Bhavika smiling in Boston in the fall, holding a handwritten note"></div>
+      <figcaption>first snow survived ❄ · grad-school fit check passed</figcaption>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:150px;grid-auto-flow:dense;gap:10px;margin-top:34px}
+.strip>div{position:relative}.strip .h{grid-row:span 2}.strip .w{grid-column:span 2}
+.strip video{width:100%;height:100%;object-fit:cover;border-radius:18px;border:2px solid var(--line)}
+.strip h4{grid-column:1/-1;margin:0;font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:24px;align-self:end}
+@media(max-width:860px){.strip{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:120px}}
+@media(max-width:520px){.strip .cap{display:none}}
+</style>
+<style>
+#stages{background:var(--butter);border-block:2px solid var(--line)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.tabs button{font:700 16px "DM Sans";min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);box-shadow:4px 4px 0 var(--coral)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,34px);box-shadow:8px 8px 0 var(--ink);animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px;font-size:14px}
+.meta span{background:var(--lilac);border-radius:99px;padding:3px 12px}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qs div{border:2px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--q)}
+.qs h4{margin:0 0 4px;font-size:15px}.qs p b{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;margin:8px 0 1px;opacity:.75}.qs p b:first-child{margin-top:2px}.qs p{margin:0;font-size:15px;line-height:1.5}
+.gal{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:160px;gap:10px}
+.gal .w{grid-column:span 2}.gal .f{grid-column:1/-1}.gal .h{grid-row:span 2}
+.gal>div{position:relative}.cap{position:absolute;left:8px;right:8px;bottom:8px;width:fit-content;max-width:calc(100% - 16px);background:var(--card);border:1.5px solid var(--line);border-radius:12px;font-size:13px;line-height:1.3;padding:3px 9px;pointer-events:none}
+.tt{height:100%;border:2px dashed var(--line);border-radius:18px;padding:14px;background:var(--c);display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:14.5px;line-height:1.4}.tt b{font-family:'Bagel Fat One';font-weight:400;font-size:20px}
+.ph.txt{object-fit:contain;background:#fff;padding:6px}
+.gal video{width:100%;height:100%;object-fit:cover;border-radius:18px;border:2px solid var(--line)}
+.roles2{margin-top:18px;font-size:15px}.roles2 b{display:block}
+.h2l{font-size:clamp(30px,3.9vw,48px);line-height:1.08}.h2l span{display:block}@media(min-width:700px){.h2l span{white-space:nowrap}}
+.subs{display:grid;gap:16px}.sub{border:2px solid var(--line);border-radius:18px;overflow:hidden}.sub .sh{background:var(--q);border-bottom:2px solid var(--line);padding:12px 16px}.sub .sh b{display:block;font-family:"Bagel Fat One",system-ui,sans-serif;font-weight:400;font-size:22px;line-height:1.1}.sub .sh span{font-size:14px}.sub ul{margin:0;padding:12px 16px 14px 34px;font-size:15px;line-height:1.5}.sub li{margin-bottom:6px}.roles2 b{display:block}
+@media(max-width:900px){.case{grid-template-columns:1fr}}
+@media(max-width:520px){.qs{grid-template-columns:1fr}.gal{grid-auto-rows:120px}.cap{display:none}}
+</style>
+<section class="band" id="stages"><div class="wrap">
+  <div class="cue"><i></i>Cue 02 · Sport &amp; fashion</div>
+  <h2 class="h2l"><span>From the stadium to the runway.</span><span>Same person running around backstage.</span></h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="case" role="tabpanel"></div>
+</div></section>
+
+<style>
+#nights{background:var(--mint);border-block:2px solid var(--line)}
+.objs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:30px 0 26px}
+.obj{position:relative;font:inherit;color:#2b1d3a;text-align:left;cursor:pointer;border:2px solid var(--line);min-height:210px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s;box-shadow:6px 6px 0 var(--ink)}
+.obj:hover{transform:translateY(-6px) rotate(-1deg)}.obj[aria-pressed=true]{transform:translateY(-6px);box-shadow:10px 10px 0 var(--coral)}
+.obj small{font-weight:700;font-size:13px}.obj b{font-family:"Bagel Fat One";font-weight:400;font-size:26px;line-height:1.05}.obj span{font-size:15px}
+.obj em{margin-top:auto;font-style:normal;font-family:Caveat;font-size:22px}
+.tix{background:#e3d8ff;border-radius:14px;-webkit-mask:radial-gradient(circle 14px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 14px at 0 58%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 58%,#0000 98%,#000) right/51% 100% no-repeat}
+.tix{min-height:230px!important}.tix::after{content:"";position:absolute;left:18px;right:18px;top:58%;border-top:2px dashed #2b1d3a}
+.inv{background:#ffd7e1;border-radius:6px;outline:2px solid #2b1d3a;outline-offset:-10px;text-align:center;align-items:center}
+.inv b{font-family:Caveat;font-size:34px}
+.fol{background:#ffeaa6;border-radius:0 14px 14px 14px;margin-top:18px}
+.fol::before{content:"CLIENT FILES";position:absolute;top:-30px;left:-2px;background:#ffeaa6;border:2px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:4px 14px;font-weight:700;font-size:12px}
+.stamp{position:absolute;top:12px;right:12px;border:2.5px solid var(--coral);color:var(--coral);font-weight:700;font-size:12px;padding:2px 8px;border-radius:6px;transform:rotate(8deg);opacity:0;transition:opacity .3s}
+.obj.seen .stamp{opacity:1}
+.read{display:flex;align-items:center;gap:12px;font-weight:700;margin-bottom:16px;flex-wrap:wrap}
+.read .dots{display:flex;gap:6px}.read .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--card)}.read .dots i.on{background:var(--coral)}
+.brief{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(20px,3.4vw,40px);box-shadow:8px 8px 0 var(--ink);animation:pop .45s ease}
+.hook{font-family:"Bagel Fat One";font-size:clamp(26px,3.4vw,40px);line-height:1.08;margin:0 0 14px;text-wrap:balance}
+.bmeta{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:16px}.bmeta span{background:var(--lilac);border-radius:99px;padding:3px 12px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:start}
+.ros{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.ros li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;border-left:3px dashed var(--line);padding:4px 0 4px 14px;opacity:0;transform:translateX(-10px);animation:in .45s ease forwards}
+.ros li{cursor:pointer;border-radius:0 14px 14px 0;transition:background .3s}.ros li.act{background:var(--butter);border-left-color:var(--coral)}
+.nprog{height:10px;border:2px solid var(--line);border-radius:99px;margin:18px 0 0;overflow:hidden;background:var(--bg)}.nprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--butter),var(--blush),var(--lilac));transition:width .5s}
+.ros li b{font-size:13px;background:var(--butter);border:2px solid var(--line);border-radius:10px;padding:3px 8px;text-align:center;white-space:nowrap}
+@keyframes in{to{opacity:1;transform:none}}
+.side{display:grid;gap:12px}
+.side .box{border:2px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--c)}
+.side h4{margin:0 0 4px;font-size:15px}.side p{margin:0;font-size:15px}
+.sgal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sgal>div{position:relative;aspect-ratio:3/4}.sgal>div:only-child{grid-column:1/-1;aspect-ratio:4/3}.sgal>div:nth-child(3):last-child{grid-column:1/-1;aspect-ratio:16/9}.sgal img,.sgal video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:18px;border:2px solid var(--line);display:block}
+.done{margin-top:18px;font-weight:700;min-height:1.6em}
+.nhint{font-family:Caveat;font-size:26px;margin:4px 0 0;opacity:.8}
+.objs{position:relative;perspective:900px}
+.tix.torn{clip-path:var(--zz)}
+.rip{position:absolute!important;z-index:6;pointer-events:none;clip-path:var(--zz2);animation:rip .9s cubic-bezier(.4,.1,.6,1) forwards;transform-origin:20% 60%}
+@keyframes rip{0%{transform:none}25%{transform:translate(4px,6px) rotate(3deg)}100%{transform:translate(40px,160px) rotate(18deg);opacity:0}}
+.inv{overflow:visible}
+.inv .flap{position:absolute;left:0;right:0;top:0;height:54%;background:#f6b3c6;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.3,.1,.3,1),filter .7s;z-index:3;display:block}
+.inv .flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 60%,rgba(43,29,58,.12))}
+.inv .seal{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;box-shadow:0 2px 0 rgba(0,0,0,.2);transition:opacity .2s}
+.inv.opening .flap,.inv.opened .flap{transform:rotateX(180deg);filter:brightness(.92)}
+.inv.opening .seal,.inv.opened .seal{opacity:0}
+.inv.opened .flap{z-index:-1;opacity:0;transition:opacity .4s}
+.inv>small,.inv>b,.inv>span:not(.stamp){transition:opacity .45s .35s}.inv:not(.opening):not(.opened)>small,.inv:not(.opening):not(.opened)>b,.inv:not(.opening):not(.opened)>span:not(.stamp){opacity:0}
+.fol .cover{position:absolute;inset:-2px;background:#ffd66b;border:2px solid var(--line);border-radius:0 14px 14px 14px;display:flex;flex-direction:column;gap:6px;padding:22px 22px 18px;transform-origin:0 50%;transition:transform .8s cubic-bezier(.3,.1,.3,1),opacity .8s;z-index:3;backface-visibility:hidden}
+.fol .cover b{font-size:30px}
+.fol.opening .cover,.fol.opened .cover{transform:rotateY(-110deg);opacity:0;pointer-events:none}
+.obj.opened>em{visibility:hidden}
+.obj.wiggle{animation:wig .5s}
+@keyframes wig{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.rip{animation-duration:.01s}.inv .flap,.fol .cover{transition:none}}
+
+@media(max-width:860px){.objs{grid-template-columns:1fr}.bgrid{grid-template-columns:1fr}.obj{min-height:170px}}
+@media(max-width:480px){.ros li{grid-template-columns:1fr;gap:4px}.ros li b{justify-self:start}}
+</style>
+<section class="band" id="nights"><div class="wrap">
+  <div class="cue"><i></i>Cue 03 · Live events, up close</div>
+  <h2>Various big nights. Hundreds of moving parts. <i>One clipboard.</i></h2>
+  <p style="max-width:44em">Tear the ticket, open the invite, flip through the client file. Each story takes under a minute, and the last one comes with receipts.</p>
+  <div class="objs" id="objs">
+    <button class="obj tix" data-i="0" aria-pressed="true"><span class="stamp">READ ✓</span><small>ADMIT ONE · LIVE</small><b>Concerts</b><span>Live nights, from setup to encore</span><em>tear the ticket →</em></button>
+    <button class="obj inv" data-i="1" aria-pressed="false"><span class="stamp">READ ✓</span><small>YOU ARE CORDIALLY INVITED</small><b>Weddings</b><span>One day, no retakes</span><em>open the invite →</em><i class="flap" aria-hidden="true"><i class="seal">♥</i></i></button>
+    <button class="obj fol" data-i="2" aria-pressed="false"><span class="stamp">READ ✓</span><small>EVARA EVENTS · FEB–AUG 2024</small><b>5+ clients at once</b><span>Event Marketing &amp; Operations Coordinator</span><em>open the file →</em><i class="cover" aria-hidden="true"><small>CONFIDENTIAL</small><b>Client file</b><em>open the file →</em></i></button>
+  </div>
+  <div class="read"><span id="rcount">0 of 3 opened</span><span class="dots" id="rdots"><i></i><i></i><i></i></span></div>
+  <div id="brief" aria-live="polite"><p class="nhint">↑ Pick one. Tear it, open it, flip it.</p></div>
+  <p class="done" id="rdone"></p>
+</div></section>
+
+<style>
+#launch .lfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:6px}
+#launch .lfoot span{font-family:Caveat;font-size:23px;line-height:1.2}
+.igpill{display:inline-block;font-weight:700;font-size:15px;color:#fff;text-decoration:none;border:2px solid var(--line);border-radius:99px;padding:7px 16px;background:linear-gradient(90deg,#feda75,#d62976 55%,#4f5bd5);box-shadow:3px 3px 0 var(--ink);transition:transform .15s}.igpill:hover{transform:translateY(-2px)}
+#launch .lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:520px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps button{font:700 14px "DM Sans";min-height:52px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;padding:8px 10px;text-align:left}
+.steps button small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.steps button[aria-pressed=true]{background:var(--lilac);box-shadow:4px 4px 0 var(--ink);transform:translateY(-2px)}
+.prog{height:10px;border:2px solid var(--line);border-radius:99px;margin:16px 0 22px;overflow:hidden;background:var(--card)}
+.prog i{display:block;height:100%;width:20%;background:linear-gradient(90deg,var(--butter),var(--blush),var(--lilac));transition:width .5s}
+.lcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;animation:pop .45s ease}
+.lcard p{margin:8px 0 14px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:13.5px;background:var(--mint);border-radius:99px;padding:3px 11px}
+.lpic{aspect-ratio:4/3;position:relative}.lpic img{height:100%}
+.lgal{display:grid;gap:10px;height:100%;grid-template-columns:1fr 1fr}.lgal.n3{grid-template-columns:1fr 1fr 1fr}.lgal.n1{grid-template-columns:1fr}.lgal{grid-auto-rows:minmax(0,1fr)}.lgal>div{position:relative;min-height:0}.lgal img,.lgal video{width:100%;height:100%;object-fit:cover;border-radius:18px;border:2px solid var(--line);display:block}.lgal .txt{object-fit:contain;background:#fff}
+#lpic .lgal{gap:18px;padding:6px}
+#lpic .lgal.n4{grid-template-columns:1.5fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:14px 18px}#lpic .lgal.n4>div:first-child{grid-row:1/4}
+#lpic:has(.lgal.n4){aspect-ratio:4/5}#lpic .lgal.n4 .txt{padding:4px}
+@media(max-width:600px){#lpic{aspect-ratio:auto}#lpic .lgal{grid-auto-rows:230px;height:auto}#lpic .lgal.n4{grid-template-rows:repeat(3,170px)}#lpic .lgal.n3{grid-template-columns:1fr 1fr}#lpic .lgal .cap{display:block!important;font-size:16px}}
+#lpic .lgal>div{background:#fff;padding:9px 9px 36px;border:2px solid var(--line);box-shadow:5px 6px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .3s}
+#lpic .lgal>div:nth-child(even){transform:rotate(1.8deg)}
+#lpic .lgal>div:hover{transform:rotate(0) scale(1.03);z-index:2}
+#lpic .lgal img,#lpic .lgal video{border:0;border-radius:2px}
+#lpic .lgal .cap{position:absolute;left:10px;right:10px;bottom:5px;background:none;border:0;padding:0;font-family:Caveat,cursive;font-size:19px;line-height:1.1;color:#2b1d3a;width:auto;max-width:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.ig{position:relative;height:100%;min-height:340px;border:2px solid var(--line);border-radius:22px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:14px;overflow:hidden;animation:pop .45s ease}
+.igtop{display:flex;gap:12px;align-items:center}.igtop b{display:block;font-size:17px}.igtop small{color:var(--soft);font-size:13px}
+.ring{width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);flex:none}
+.ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--blush);border:3px solid var(--card);font-family:"Bagel Fat One";font-size:22px;color:#2b1d3a}
+.igstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-block:1.5px solid color-mix(in srgb,var(--line) 20%,transparent);padding:10px 0}
+.igstats b{display:block;font-family:"Bagel Fat One";font-weight:400;font-size:clamp(20px,2.4vw,28px);white-space:nowrap}.igstats small{font-size:13px;color:var(--soft)}.igstats .up{color:#d62976}
+.igfol{margin-left:auto;align-self:center;background:linear-gradient(90deg,#feda75,#d62976,#4f5bd5);color:#fff;font-weight:700;font-size:13px;text-decoration:none;border-radius:99px;padding:7px 14px;white-space:nowrap;border:2px solid var(--line)}.igfol:hover{filter:brightness(1.08)}@media(max-width:600px){.igtop{flex-wrap:wrap}.igfol{margin-left:0;flex-basis:100%;text-align:center}}
+.igch{width:100%;height:120px;flex:1;min-height:90px}.igch circle{fill:var(--card);stroke:#d62976;stroke-width:3}
+.igl{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}
+.igx{display:flex;justify-content:space-between;font-weight:700;font-size:15px}.igx span{text-align:center}.igx small{display:block;font-weight:500;font-size:12px;color:var(--soft)}
+.ighearts i{position:absolute;bottom:-20px;right:30px;color:#d62976;font-style:normal;font-size:20px;opacity:0;animation:heart 3s ease-in infinite}.ighearts i:nth-child(2){right:60px;animation-delay:1s;font-size:16px}.ighearts i:nth-child(3){right:44px;animation-delay:2s}
+@keyframes heart{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-220px) rotate(20deg)}}
+.kpi{height:100%;border:2px solid var(--line);border-radius:18px;background:var(--butter);display:flex;align-items:flex-end;gap:14px;padding:24px}
+.kpi{position:relative;padding-bottom:46px}.kcap{position:absolute;left:24px;right:24px;bottom:12px;font-size:14px;font-weight:700}
+.kpi div{flex:1;border:2px solid var(--line);border-radius:10px 10px 0 0;background:var(--c);display:flex;align-items:flex-start;justify-content:center;font-weight:700;font-size:14px;padding-top:6px;animation:grow .9s ease both}
+.kpi .f19{align-self:center;flex:1.2;height:auto;border-radius:16px;background:var(--card);flex-direction:column;align-items:center;padding:14px 8px;text-align:center;animation:pop .5s ease}.f19 b{font-family:'Bagel Fat One';font-weight:400;font-size:clamp(48px,7vw,72px);line-height:1;color:var(--coral)}.f19 small{font-weight:500;font-size:13px}
+@keyframes grow{from{height:0!important}}
+@media(max-width:860px){#launch .lgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="launch"><div class="wrap">
+  <div class="cue"><i></i>Cue 04 · Brand work, start to finish</div>
+  <h2>How the Evierose collections came together, and took the account from <i>19K to 50K.</i></h2>
+  <p style="max-width:42em">19K followers when the first brief landed. 50K by February 2025. As Event Marketing &amp; Social Media Manager at Evierose, a fashion label, every new collection ran through these five stages. Click through them, or press play.</p>
+  <div class="lfoot"><a class="igpill" href="https://instagram.com/evierose.in" target="_blank" rel="noopener">📸 See the account, @evierose.in ↗</a><span>Plus a side role in front of the camera, modelling for the brand's own lookbook and launch teasers.</span></div>
+  <div class="lgrid">
+    <div>
+      <div class="steps" id="steps"></div>
+      <div class="prog"><i id="prog"></i></div>
+      <div id="lcard"></div>
+      <button class="btn alt" id="play" style="margin-top:18px">▶ Play the launch</button>
+    </div>
+    <div class="lpic" id="lpic"></div>
+  </div>
+</div></section>
+
+<style>
+#offduty{background:#e8e1f3;border-block:2px solid var(--line);color:#2b1d3a}
+.crg .roll{margin-top:30px}
+#offduty h2 i{color:#9c3f68}
+.crb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid #9c3f68;padding-bottom:4px}
+.crb:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.roll{position:relative;height:460px;overflow:hidden;border-block:1px solid #2b1d3a;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.track{animation:credits 38s linear infinite}
+.roll:hover .track{animation-play-state:paused}
+@keyframes credits{to{transform:translateY(-50%)}}
+.cri{text-align:center;padding:30px 8px;border-bottom:1px solid rgba(43,29,58,.18)}
+.cri small{display:block;font-weight:700;font-size:12px;letter-spacing:.3em;color:#9c3f68;margin-bottom:8px}
+.cri b{display:block;font-weight:700;font-size:clamp(20px,2.2vw,26px);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.cri p{margin:0 auto 10px;max-width:40em;font-size:16px;line-height:1.6;color:#4a3d5a}
+.cri span{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9c3f68}
+.roll.still{height:auto;-webkit-mask:none;mask:none}.roll.still .track{animation:none}.roll.still .dup{display:none}
+@media(max-width:860px){.roll{height:400px}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.roll{height:auto;-webkit-mask:none;mask:none}.dup{display:none}}
+</style>
+<section class="band" id="offduty"><div class="wrap crg">
+ <div class="rv">
+  <div class="cue"><i></i>Cue 05 · The skill set</div>
+  <h2>Roll the <i>credits.</i></h2>
+  <p style="max-width:44em">Every show ends with the credits. These are the roles played on all of them. Hover to pause, or stop the roll to read at your own pace.</p>
+  <button class="crb" id="crb" aria-pressed="false">■ Stop the credits</button>
+ </div>
+ <div class="roll rv" id="roll"><div class="track"><div><div class="cri"><small>01</small><b>Event Management</b><p>End-to-end planning and delivery of live events, from venue walkthroughs and run sheets to vendor coordination and on-site execution.</p><span>Run of show · Vendor coordination · On-site execution</span></div><div class="cri"><small>02</small><b>Operations</b><p>Crew scheduling, accreditation and logistics for large-scale sporting and fashion events, with contingency plans in place before they are needed.</p><span>Crew scheduling · Accreditation · Logistics</span></div><div class="cri"><small>03</small><b>Marketing &amp; Brand Strategy</b><p>Collection launches and social campaigns managed from brief to post-launch review, with a clear focus on audience growth and engagement.</p><span>Launch planning · Social media · Audience growth</span></div><div class="cri"><small>04</small><b>Project Management</b><p>Scope, schedule, budget and risk management, applied on the ground and strengthened through an MS in Project Management at Northeastern.</p><span>Scope · Scheduling · Budget control · Risk</span></div><div class="cri"><small>05</small><b>Content</b><p>Newsletters, workshops, virtual meetups and social content, written in a clear and consistent brand voice.</p><span>Copywriting · Community · Brand voice</span></div><div class="cri"><small>06</small><b>Tools</b><p>Excel for trackers and budgets, AutoCAD for venue layouts, Gantt charts for scheduling and Instagram Insights for performance tracking.</p><span>Excel · AutoCAD · Gantt charts · Instagram Insights</span></div></div><div class="dup" aria-hidden="true"><div class="cri"><small>01</small><b>Event Management</b><p>End-to-end planning and delivery of live events, from venue walkthroughs and run sheets to vendor coordination and on-site execution.</p><span>Run of show · Vendor coordination · On-site execution</span></div><div class="cri"><small>02</small><b>Operations</b><p>Crew scheduling, accreditation and logistics for large-scale sporting and fashion events, with contingency plans in place before they are needed.</p><span>Crew scheduling · Accreditation · Logistics</span></div><div class="cri"><small>03</small><b>Marketing &amp; Brand Strategy</b><p>Collection launches and social campaigns managed from brief to post-launch review, with a clear focus on audience growth and engagement.</p><span>Launch planning · Social media · Audience growth</span></div><div class="cri"><small>04</small><b>Project Management</b><p>Scope, schedule, budget and risk management, applied on the ground and strengthened through an MS in Project Management at Northeastern.</p><span>Scope · Scheduling · Budget control · Risk</span></div><div class="cri"><small>05</small><b>Content</b><p>Newsletters, workshops, virtual meetups and social content, written in a clear and consistent brand voice.</p><span>Copywriting · Community · Brand voice</span></div><div class="cri"><small>06</small><b>Tools</b><p>Excel for trackers and budgets, AutoCAD for venue layouts, Gantt charts for scheduling and Instagram Insights for performance tracking.</p><span>Excel · AutoCAD · Gantt charts · Instagram Insights</span></div></div></div></div>
+</div></section>
+
+<style>
+#talk{background:var(--ink);color:var(--bg)}
+#talk h2{font-size:clamp(42px,7vw,88px)}
+.doors{display:inline-block;background:var(--butter);color:#2b1d3a;border:2px solid var(--bg);border-radius:99px;padding:6px 16px;font-weight:700;margin:18px 0 26px}
+.ct{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.ct a,.ct button,.ct .loc{display:block;text-align:left;font:500 17px "DM Sans";color:#2b1d3a;background:var(--c);border:2px solid var(--bg);border-radius:20px;padding:18px 20px;text-decoration:none;cursor:pointer;min-height:44px;overflow-wrap:anywhere;transition:transform .15s}
+.ct a:hover,.ct button:hover{transform:translateY(-3px)}
+.ct small{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+footer{text-align:center;padding:26px 16px;font-size:14px;background:var(--ink);color:var(--bg);border-top:1px solid #4a3a5c}
+</style>
+<section class="band" id="talk"><div class="wrap">
+  <div class="cue" style="color:var(--ink)"><i></i>Cue 06 · Encore</div>
+  <h2>Got a show that needs running? Let's talk.</h2>
+  <div class="doors">MS student at Northeastern · available for a co-op (CPT) from January 2027</div>
+  <div class="ct">
+    <button id="copy" style="--c:var(--butter)"><small>Email (tap to copy)</small><span id="cpt">arora.bh@northeastern.edu</span></button>
+    <a href="https://www.linkedin.com/in/bhavika-r-arora-905355390" style="--c:var(--mint)"><small>LinkedIn</small>bhavika-r-arora ↗</a>
+    <a href="tel:+16179063333" style="--c:var(--blush)"><small>Phone</small>+1 617-906-3333</a>
+    <a href="Bhavika_Arora_Resume.pdf" id="resbtn" target="_blank" rel="noopener" style="--c:var(--lilac)"><small>Résumé</small>View the full résumé ↗</a>
+    <div class="loc" style="--c:var(--sky)"><small>Based in</small>Boston, MA · happy to travel</div>
+  </div>
+</div></section>
+<footer>That's the end of the show. Thanks for staying for the encore. · © Bhavika R. Arora</footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:99;overflow:auto;background:rgba(20,10,30,.88);display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid;align-items:start;justify-items:center}#lb>img:not(.doc),#lb>video{align-self:center}#lb video{width:min(92vw,1000px);height:auto}#lb img,#lb video{max-height:84vh;max-width:min(92vw,1000px);border-radius:16px;border:3px solid #fff;background:#000}#lb img.doc{max-height:none;width:min(92vw,820px);max-width:none;background:#fff;margin:72px 0 24px}#lb img[hidden],#lb video[hidden]{display:none}
+.lbback{position:fixed;top:14px;left:16px;z-index:2;font:700 15px "DM Sans",sans-serif;background:#fff;color:#2b1d3a;border:2px solid #2b1d3a;border-radius:99px;padding:10px 18px;min-height:44px;cursor:pointer;box-shadow:4px 4px 0 var(--coral)}.lbback[hidden]{display:none}
+.lbx{position:fixed;top:16px;right:20px;color:#fff;font-weight:700;font-size:15px}
+video{cursor:zoom-in}.sgal img[src$="seating.jpg"]{object-fit:contain;background:#fff}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:98}
+</style>
+<div id="lb" role="dialog" aria-label="Photo and video viewer"><img alt=""><video controls muted playsinline loop></video><span class="lbx">✕ close</span><button class="lbback" id="lbback" type="button" hidden>← Back to portfolio</button></div>
+<canvas id="cf"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+
+// spotlight
+const hero=$('.hero');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--x',(e.clientX-r.left)+'px');hero.style.setProperty('--y',(e.clientY-r.top)+'px')});
+$('#pass').addEventListener('click',()=>$('#pass').classList.toggle('on'));
+
+// ticker
+const tw=['Cricket World Cup 2023','<b>✦</b>','IPL 2023','<b>✦</b>','Lakmé Fashion Week','<b>✦</b>','Concerts','<b>✦</b>','Weddings','<b>✦</b>','Evierose launches','<b>✦</b>','JOSH\'22','<b>✦</b>','Northeastern University','<b>✦</b>'];
+$('#tk').innerHTML=tw.concat(tw).map(t=>`<span>${t}</span>`).join('');
+
+// stages
+const S=[
+{k:'Stadium',c:'var(--sky)',t:'ICC Cricket World Cup 2023 & IPL 2023',m:['DNA Entertainment Networks','Mumbai','Mar–Nov 2023','Project-based, tournament &amp; league season'],
+ q:[['The brief','<b>World Cup</b>Keep match days running for 10,000+ fans per match, with sponsors, production and broadcast all needing something at once.<b>IPL</b>Look after vendors, partners and premium guests across a full league season.'],['The tricky part','<b>World Cup</b>A live broadcast won\'t wait for anyone. If an RF camera crew is out of place, it shows up on TV.<b>IPL</b>A whole season of match days and premium guests, with operating costs to keep in check.'],['What I did','<b>World Cup</b>Scheduled the RF camera crews in the field and escalated issues fast.<b>IPL</b>Handled vendor contracts, partner relations and premium hospitality, and supported a shift to bulk procurement.'],['What happened','<b>World Cup</b>Live broadcast production stayed on time, match after match.<b>IPL</b>Bulk procurement cut operating costs by 10–15%.']],
+ r:'<b>Roles</b>Operations Coordinator, CWC 2023 · Hospitality &amp; Sponsorship Coordinator, IPL 2023',
+ g:[['ipl_badge','h','My IPL 2023 accreditation pass, Mumbai'],['cwc_cam','h','RF camera crew, Men\'s Cricket World Cup'],['cwc_wall','','#CWC23 trophy photo-op'],['mastercard','','Mastercard sponsor stage, Delhi'],['cad','h','Stadium layout plan'],['tripod','','Broadcast camera position'],['string_wall','h','Build day, string-art wall'],['aim','','Marking the spot for the setup'],['bat_wall','w','Batter mural for the hospitality area'],['floor','','Pitch-side box, floors going in']]},
+{k:'Fashion',c:'var(--blush)',t:'Lakmé Fashion Week',m:['Event Assistant','Project-based, two seasons','Oct 2022–Mar 2023'],
+ q:[['The brief','Keep fashion week\'s access tight. Everyone wants backstage, and very few people are actually allowed there.'],['The tricky part','Accreditation lists change by the hour, and the records are confidential.'],['What I did','Ran accreditation and access control at every entry point. If a name wasn\'t on the list, it wasn\'t getting in, however good the outfit.'],['What happened','Two clean seasons, and a front-row view of how a fashion show actually runs behind the curtain.']],
+ r:'<b>Role</b>Event Assistant, Lakmé Fashion Week',
+ g:[['runway','h','On the runway floor (video)'],['lfw_booth','h','Lakmé brand zone on the last day'],['lfw_plaque','h','Lakmé Fashion Week × FDCI'],['green','','Accreditation on, show day'],['lfw_mood','','Fashion week mood'],['fword','','"Fashion is my second favourite F-word"']]}];
+const TXT=new Set(['cassie','jade','bow','soon','fword','seating','cad']);
+const qc=['var(--butter)','var(--blush)','var(--mint)','var(--sky)'];
+const tabs=$('#tabs'),cs=$('#case');
+tabs.innerHTML=S.map((s,i)=>`<button role="tab" id="tab${i}" aria-selected="${i==0}" data-i="${i}">${['🏏','👗','🎤','✨'][i]} ${s.k}</button>`).join('');
+const show=i=>{const s=S[i];$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
+ cs.innerHTML=`<div class="case"><div><h3>${s.t}</h3><div class="meta">${s.m.map(x=>`<span>${x}</span>`).join('')}</div>
+ ${s.sub?`<div class="subs">${s.sub.map(e=>`<div class="sub" style="--q:${e[2]}"><div class="sh"><b>${e[0]}</b><span>${e[1]}</span></div><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`:`<div class="qs">${s.q.map((q,j)=>`<div style="--q:${qc[j]}"><h4>${q[0]}</h4><p>${q[1]}</p></div>`).join('')}</div>`}${s.r?`<p class="roles2">${s.r}</p>`:''}</div>
+ <div class="gal">${s.g.map(g=>`<div class="${g[1]}">${g[0]=='@'?`<div class="tt" style="--c:${g[4]}"><b>${g[2]}</b><span>${g[3]}</span></div>`:(['teaser','runway','venue'].includes(g[0])?`<video src="${g[0]}.mp4" poster="${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[2]}"></video>`:`<img class="ph${TXT.has(g[0])?' txt':''}" src="${g[0]}.jpg" alt="${g[2]}" loading="lazy">`)+`<span class="cap">${g[2]}</span>`}</div>`).join('')}</div></div></div>`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const c=$$('#tabs button').findIndex(b=>b.getAttribute('aria-selected')=='true');if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=(c+(e.key=='ArrowRight'?1:S.length-1))%S.length;show(n);$('#tab'+n).focus()}});
+show(0);
+
+
+// launch anatomy
+const L=[['Brief','week 1','Turned a rough idea into a creative brief that design, content and the shoot team could all run with.',['Requirements gathering','Creative briefs','Excel trackers'],[['moodboard','Mood board'],['sketch','Design sketch']],''],
+['Tease','build-up','Came up with and ran the "Coming Soon" teaser strategy, a newspaper-style drop that got people curious before the collection was out.',['Go-to-market','Storytelling','Canva'],[['soon','Coming Soon teaser']],''],
+['Shoot','in parallel','Five or six shoots running at once (okay, some weeks it felt like 6-7 🤷‍♀️), each one planned, scheduled and then cut into short-form video in Premiere Pro.',['Production planning','Scheduling','Premiere Pro'],[['teaser','Shoot day',1],['cassie','Cassie Top'],['jade','Jade Top'],['bow','Bow Dress']],''],
+['Launch','go live','Went live everywhere at once, across paid, organic and influencer channels, plus in-person activations like the photo-op frame.',['Multi-channel campaigns','Influencer marketing','Brand activations'],[['frame','Photo-op frame, launch day']],''],
+['Review','after','Checked the KPIs after every launch and fed the learnings into the next one. Followers grew from 19K to 35K to 50K by February 2025, and engagement went up 25–30%. Clock it 💅',['KPI tracking','Data analysis','Optimisation'],'@kpi','']];
+const st=$('#steps'),lc=$('#lcard'),lp=$('#lpic');let li2=0,tmr=null;
+st.innerHTML=L.map((l,i)=>`<button data-i="${i}" aria-pressed="${i==0}">${i+1}. ${l[0]}<small>${l[1]}</small></button>`).join('');
+const ls=i=>{li2=i;const l=L[i];$$('#steps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));$('#prog').style.width=(i+1)*20+'%';
+ lc.innerHTML=`<div class="lcard"><h3>${l[0]}</h3><p>${l[2]}</p><div class="chips">${l[3].map(c=>`<span>${c}</span>`).join('')}</div></div>`;
+ lp.innerHTML=l[4]=='@kpi'?`<div class="ig" aria-label="Evierose Instagram followers grew from 19K to 35K to 50K">
+ <div class="igtop"><div class="ring"><span>E</span></div><div><b>evierose.in</b><small>Instagram · fashion label</small></div><a class="igfol" href="https://instagram.com/evierose.in" target="_blank" rel="noopener">View on Instagram ↗</a></div>
+ <div class="igstats"><div><b id="igf">19K</b><small>followers</small></div><div><b class="up" id="igu">+0%</b><small>growth</small></div><div><b>25–30%</b><small>engagement lift</small></div></div>
+ <svg viewBox="0 0 300 120" class="igch" preserveAspectRatio="none"><defs><linearGradient id="igg" x1="0" x2="1"><stop offset="0" stop-color="#feda75"/><stop offset=".5" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient><linearGradient id="iga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d62976" stop-opacity=".25"/><stop offset="1" stop-color="#d62976" stop-opacity="0"/></linearGradient></defs>
+ <path d="M10 92 L150 58 L290 22 L290 118 L10 118Z" fill="url(#iga)"/><path class="igl" d="M10 92 L150 58 L290 22" fill="none" stroke="url(#igg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="10" cy="92" r="7"/><circle cx="150" cy="58" r="7"/><circle cx="290" cy="22" r="7"/></svg>
+ <div class="igx"><span>19K<small>earlier</small></span><span>35K<small>then</small></span><span>50K<small>by Feb 2025</small></span></div>
+ <div class="ighearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></div></div>`:Array.isArray(l[4])?`<div class="lgal n${l[4].length}">${l[4].map(g=>`<div>${g[2]?`<video src="${g[0]}.mp4" poster="${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[1]}"></video>`:`<img class="ph${TXT.has(g[0])?' txt':''}" src="${g[0]}.jpg" alt="${g[1]}">`}<span class="cap">${g[1]}</span></div>`).join('')}</div>`:`<img class="ph${TXT.has(l[4])?' txt':''}" src="${l[4]}.jpg" alt="${l[5]}"><span class="cap">${l[5]}</span>`};
+const igRun=()=>{const f=$('#igf'),u=$('#igu');if(!f)return;const pts=[[19,0],[35,84],[50,163]];let k=0;const t=setInterval(()=>{k++;if(k>=pts.length){clearInterval(t);return}f.textContent=pts[k][0]+'K';u.textContent='+'+pts[k][1]+'%'},700)};
+new MutationObserver(()=>{if($('#igf')&&!$('#igf').dataset.run){$('#igf').dataset.run=1;igRun()}}).observe($('#lpic'),{childList:true});
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(tmr);tmr=null;$('#play').textContent='▶ Play the launch';ls(+b.dataset.i)}});
+$('#play').addEventListener('click',()=>{if(tmr){clearInterval(tmr);tmr=null;$('#play').textContent='▶ Play the launch';return}ls(0);$('#play').textContent='❚❚ Pause';tmr=setInterval(()=>{if(li2>=4){clearInterval(tmr);tmr=null;$('#play').textContent='↺ Play again';boom();return}ls(li2+1)},2600)});
+ls(0);
+
+// big nights briefs
+const N=[{h:'The artist gets the spotlight. Somebody has to make sure the spotlight is plugged in.',m:['2 concerts','12,000 fans','11 vendors','Production · decor · logistics'],
+ b:'Two concerts. 12,000 fans. 11 vendors. And the stage, the decor and the logistics all had to be ready before the doors opened. You don\'t get a second run at doors.',
+ r:[['Build','Production and decor, turning the plan into a stage people actually want to stand in front of.'],['Logistics','Vendors, crew and materials in the right place at the right time.'],['Showtime','Day-of operations, solving problems quietly, so the audience only sees the show.']],
+ x:[['What it taught me','Nobody claps for a smooth load-in. That silence is how you know it went right.','var(--lilac)']],imgs:[['seating','Seating plan, Mehfil-e-Sartaaj, Delhi'],['josh',"JOSH'22, a live show produced for 100+ guests"]]},
+{h:'No retakes. Two families, one day, and every detail ends up in a photo.',m:['Weddings','Production · decor · logistics','Day-of operations'],
+ b:'A wedding gets exactly one take. The decor, the vendors and the timings all have to hold up on a day that can\'t be repeated, and the guests should never see the work behind it.',
+ r:[['Decor','Building the look, piece by piece, against the clock.'],['Logistics','Keeping vendors and timings in sync so nothing waits on anything else.'],['The day','Day-of operations, so the couple and their families can just enjoy it.']],
+ imgs:[['blacksuit','Wedding duty, suit on, earpiece in'],['venue','Venue set-up at golden hour',1],['stage_build','Wedding stage build in progress']],x:[['Why it matters for you','Brand activations and launches are weddings with a logo. High stakes, one shot and lots of vendors.','var(--sky)']]},
+{h:'Multiple clients. Multiple deadlines. None of them wants to hear about the others.',m:['Evara Events','New Delhi','Feb–Aug 2024'],
+ b:'Event Marketing & Operations Coordinator, running 5+ client programmes at the same time, solo, and handling the scope, schedule and deliverables of each one from intake to close-out.',
+ r:[['Intake','Pinned down the scope, schedule and deliverables of every programme before anything got booked.'],['Plan','Built the schedules and status reports in Excel, so every client could see progress and risks.'],['Vendors','Wrote the SOPs for vendor onboarding and handoffs, and negotiated every vendor contract.'],['Deliver','Ran the quality checks before anything went out, and kept every budget under control.']],
+ imgs:[['elevator','Work on the go between client venues']],x:[['The result','15% cost savings from my own vendor negotiations and budget control.','var(--butter)'],['The bonus','New team members got up to speed faster, thanks to the SOPs.','var(--mint)'],['In one line','Five calendars, one spreadsheet, and no client ever left waiting on another.','var(--lilac)']]}];
+const seen=new Set();
+const nb=i=>{const n=N[i];seen.add(i);$$('#objs .obj').forEach(o=>{o.setAttribute('aria-pressed',o.dataset.i==i);if(seen.has(+o.dataset.i))o.classList.add('seen')});
+ $('#brief').innerHTML=`<div class="brief"><p class="hook">${n.h}</p><div class="bmeta">${n.m.map(x=>`<span>${x}</span>`).join('')}</div><div class="bgrid"><div><p style="margin:0;font-size:17px">${n.b}</p><div class="nprog"><i id="np"></i></div><ol class="ros" id="ros">${n.r.map((r,k)=>`<li data-k="${k}" style="animation-delay:${k*.12}s"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><button class="btn alt" id="nplay" style="margin-top:16px">▶ Play the night</button></div><div class="side">${(n.imgs||[]).length?`<div class="sgal">${n.imgs.map(g=>`<div>${g[2]?`<video src="${g[0]}.mp4" poster="${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[1]}"></video>`:`<img class="ph" src="${g[0]}.jpg" alt="${g[1]}">`}<span class="cap">${g[1]}</span></div>`).join('')}</div>`:''}${n.x.map(x=>`<div class="box" style="--c:${x[2]}"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div></div></div>`;
+ $('#rcount').textContent=`${seen.size} of 3 opened`;$$('#rdots i').forEach((d,k)=>d.classList.toggle('on',k<seen.size));
+ if(seen.size==3&&!$('#rdone').textContent){$('#rdone').textContent='You read all three. That\'s the kind of attention to detail I bring to every show ✦';boom()}};
+let ntm=null;const nstep=k=>{$$('#ros li').forEach(l=>l.classList.toggle('act',+l.dataset.k==k));$('#np').style.width=((k+1)/$$('#ros li').length*100)+'%'};
+const nstop=()=>{clearInterval(ntm);ntm=null;const b=$('#nplay');if(b)b.textContent='▶ Play the night'};
+$('#brief').addEventListener('click',e=>{const l=e.target.closest('#ros li');if(l){nstop();nstep(+l.dataset.k);return}
+ if(e.target.closest('#nplay')){if(ntm){nstop();return}let k=0;nstep(0);$('#nplay').textContent='❚❚ Pause';ntm=setInterval(()=>{k++;if(k>=$$('#ros li').length-1){nstop();$('#nplay').textContent='↺ Play again';return}nstep(k)},2200)}});
+const zz=(y,top)=>{const p=[];for(let k=0;k<=20;k++){p.push(`${k*5}% ${y+(k%2?2.2:-2.2)}%`)}return top?`polygon(0 0,100% 0,${p.reverse().join(',')})`:`polygon(${p.join(',')},100% 100%,0 100%)`};
+const openObj=o=>{const i=+o.dataset.i;if(o.classList.contains('opened')||o.classList.contains('opening')){nb(i);return}
+ o.classList.add('opening');let t=750;
+ if(o.classList.contains('tix')){o.style.setProperty('--zz',zz(58,1));const c=o.cloneNode(true);c.removeAttribute('data-i');c.classList.add('rip');c.style.setProperty('--zz2',zz(58,0));
+  const w=$('#objs');c.style.left=o.offsetLeft+'px';c.style.top=o.offsetTop+'px';c.style.width=o.offsetWidth+'px';c.style.height=o.offsetHeight+'px';c.style.margin=0;w.appendChild(c);o.classList.add('torn');setTimeout(()=>c.remove(),950);t=650}
+ setTimeout(()=>{o.classList.remove('opening');o.classList.add('opened');nb(i);const b=$('#brief').getBoundingClientRect();if(b.top>innerHeight*.75)$('#brief').scrollIntoView({behavior:'smooth',block:'start'})},t)};
+$('#objs').addEventListener('click',e=>{const o=e.target.closest('.obj');if(o&&o.dataset.i!=null){nstop();openObj(o)}});
+$$('#objs .obj').forEach(o=>o.setAttribute('aria-pressed','false'));
+
+// skill set
+$('#crb').addEventListener('click',()=>{const r=$('#roll'),o=r.classList.toggle('still');$('#crb').setAttribute('aria-pressed',o);$('#crb').textContent=o?'▶ Roll the credits':'■ Stop the credits'});
+
+// lightbox
+const lb=$('#lb'),li=lb.querySelector('img'),lv=lb.querySelector('video');
+document.addEventListener('click',e=>{if(e.target.closest('#lb'))return;const v=e.target.closest('video');if(v){$('#lbback').hidden=true;lv.src=v.getAttribute('src');lv.hidden=false;li.hidden=true;lb.classList.add('on');lv.play().catch(()=>{});return}const im=e.target.closest('.ph,.pol img,.sgal img,.lgal img');if(im){li.classList.remove('doc');$('#lbback').hidden=true;li.src=im.src;li.alt=im.alt;li.hidden=false;lv.hidden=true;lv.pause();lb.classList.add('on')}});
+lb.addEventListener('click',e=>{if(e.target===lv)return;lb.classList.remove('on');lv.pause()});document.addEventListener('keydown',e=>{if(e.key=='Escape'){lb.classList.remove('on');lv.pause()}});
+
+// résumé viewer
+$('#resbtn').addEventListener('click',e=>{e.preventDefault();li.src='resume_page.jpg';li.classList.add('doc');$('#lbback').hidden=false;li.alt='Bhavika R. Arora résumé';li.hidden=false;lv.hidden=true;lv.pause();lb.classList.add('on');lb.scrollTop=0});
+
+// copy email
+$('#copy').addEventListener('click',async()=>{const t=$('#cpt');try{await navigator.clipboard.writeText('arora.bh@northeastern.edu');t.textContent='Copied! Talk soon ✦'}catch(e){t.textContent='arora.bh@northeastern.edu'}setTimeout(()=>t.textContent='arora.bh@northeastern.edu',2200);boom()});
+
+// confetti
+const cf=$('#cf'),cx=cf.getContext('2d');let P=[];
+function boom(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;cf.width=innerWidth;cf.height=innerHeight;const cl=['#ffeaa6','#ffd7e1','#cdf2de','#e3d8ff','#d4e8ff','#ff6b5b'];
+ for(let i=0;i<110;i++)P.push({x:innerWidth/2,y:innerHeight*.55,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,c:cl[i%6],r:Math.random()*6+4,a:Math.random()*6});if(P.length<=110)requestAnimationFrame(fr)}
+function fr(){cx.clearRect(0,0,cf.width,cf.height);P=P.filter(p=>p.y<cf.height+20);P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.1;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);cx.restore()});if(P.length)requestAnimationFrame(fr);else cx.clearRect(0,0,cf.width,cf.height)}
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
