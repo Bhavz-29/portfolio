@@ -111,7 +111,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px);fl
           <div class="face">
             <div class="slot"></div>
             <div class="aa">ALL ACCESS</div>
-            <div class="pic"><img src="assets/suit.jpg" alt="Bhavika in a black suit"></div>
+            <div class="pic"><img src="suit.jpg" alt="Bhavika in a black suit"></div>
             <div class="pname">Bhavika R. Arora</div>
             <div class="prole">Crew · Ops · Marketing · Boston, MA</div>
             <div class="bar"></div>
@@ -163,7 +163,7 @@ figcaption{font-family:Caveat;font-size:21px;margin-top:6px;color:var(--soft)}
     <div class="bcard">
       <h3>The Boston chapter</h3>
       <p style="margin:10px 0 0"><b>Open to a co-op (CPT) from January 2027.</b> New city, first snow, same energy. Next stop, a team in the US.</p>
-      <div class="bph"><img class="ph" src="assets/snow.jpg" alt="Bhavika in the snow in a puffer jacket"><img class="ph" src="assets/boston_fall.jpg" alt="Bhavika smiling in Boston in the fall, holding a handwritten note"></div>
+      <div class="bph"><img class="ph" src="snow.jpg" alt="Bhavika in the snow in a puffer jacket"><img class="ph" src="boston_fall.jpg" alt="Bhavika smiling in Boston in the fall, holding a handwritten note"></div>
       <figcaption>first snow survived ❄ · grad-school fit check passed</figcaption>
     </div>
   </div>
@@ -386,7 +386,7 @@ footer{text-align:center;padding:26px 16px;font-size:14px;background:var(--ink);
     <button id="copy" style="--c:var(--butter)"><small>Email (tap to copy)</small><span id="cpt">arora.bh@northeastern.edu</span></button>
     <a href="https://www.linkedin.com/in/bhavika-r-arora-905355390" style="--c:var(--mint)"><small>LinkedIn</small>bhavika-r-arora ↗</a>
     <a href="tel:+16179063333" style="--c:var(--blush)"><small>Phone</small>+1 617-906-3333</a>
-    <a href="assets/Bhavika_Arora_Resume.pdf" id="resbtn" target="_blank" rel="noopener" style="--c:var(--lilac)"><small>Résumé</small>View the full résumé ↗</a>
+    <a href="Bhavika_Arora_Resume.pdf" id="resbtn" target="_blank" rel="noopener" style="--c:var(--lilac)"><small>Résumé</small>View the full résumé ↗</a>
     <div class="loc" style="--c:var(--sky)"><small>Based in</small>Boston, MA · happy to travel</div>
   </div>
 </div></section>
@@ -433,7 +433,7 @@ tabs.innerHTML=S.map((s,i)=>`<button role="tab" id="tab${i}" aria-selected="${i=
 const show=i=>{const s=S[i];$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.i==i));
  cs.innerHTML=`<div class="case"><div><h3>${s.t}</h3><div class="meta">${s.m.map(x=>`<span>${x}</span>`).join('')}</div>
  ${s.sub?`<div class="subs">${s.sub.map(e=>`<div class="sub" style="--q:${e[2]}"><div class="sh"><b>${e[0]}</b><span>${e[1]}</span></div><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`:`<div class="qs">${s.q.map((q,j)=>`<div style="--q:${qc[j]}"><h4>${q[0]}</h4><p>${q[1]}</p></div>`).join('')}</div>`}${s.r?`<p class="roles2">${s.r}</p>`:''}</div>
- <div class="gal">${s.g.map(g=>`<div class="${g[1]}">${g[0]=='@'?`<div class="tt" style="--c:${g[4]}"><b>${g[2]}</b><span>${g[3]}</span></div>`:(['teaser','runway','venue'].includes(g[0])?`<video src="assets/${g[0]}.mp4" poster="assets/${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[2]}"></video>`:`<img class="ph${TXT.has(g[0])?' txt':''}" src="assets/${g[0]}.jpg" alt="${g[2]}" loading="lazy">`)+`<span class="cap">${g[2]}</span>`}</div>`).join('')}</div></div></div>`};
+ <div class="gal">${s.g.map(g=>`<div class="${g[1]}">${g[0]=='@'?`<div class="tt" style="--c:${g[4]}"><b>${g[2]}</b><span>${g[3]}</span></div>`:(['teaser','runway','venue'].includes(g[0])?`<video src="${g[0]}.mp4" poster="${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[2]}"></video>`:`<img class="ph${TXT.has(g[0])?' txt':''}" src="${g[0]}.jpg" alt="${g[2]}" loading="lazy">`)+`<span class="cap">${g[2]}</span>`}</div>`).join('')}</div></div></div>`};
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 tabs.addEventListener('keydown',e=>{const c=$$('#tabs button').findIndex(b=>b.getAttribute('aria-selected')=='true');if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=(c+(e.key=='ArrowRight'?1:S.length-1))%S.length;show(n);$('#tab'+n).focus()}});
 show(0);
@@ -456,7 +456,7 @@ const ls=i=>{li2=i;const l=L[i];$$('#steps button').forEach(b=>b.setAttribute('a
  <path d="M10 92 L150 58 L290 22 L290 118 L10 118Z" fill="url(#iga)"/><path class="igl" d="M10 92 L150 58 L290 22" fill="none" stroke="url(#igg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
  <circle cx="10" cy="92" r="7"/><circle cx="150" cy="58" r="7"/><circle cx="290" cy="22" r="7"/></svg>
  <div class="igx"><span>19K<small>earlier</small></span><span>35K<small>then</small></span><span>50K<small>by Feb 2025</small></span></div>
- <div class="ighearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></div></div>`:Array.isArray(l[4])?`<div class="lgal n${l[4].length}">${l[4].map(g=>`<div>${g[2]?`<video src="assets/${g[0]}.mp4" poster="assets/${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[1]}"></video>`:`<img class="ph${TXT.has(g[0])?' txt':''}" src="assets/${g[0]}.jpg" alt="${g[1]}">`}<span class="cap">${g[1]}</span></div>`).join('')}</div>`:`<img class="ph${TXT.has(l[4])?' txt':''}" src="assets/${l[4]}.jpg" alt="${l[5]}"><span class="cap">${l[5]}</span>`};
+ <div class="ighearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></div></div>`:Array.isArray(l[4])?`<div class="lgal n${l[4].length}">${l[4].map(g=>`<div>${g[2]?`<video src="${g[0]}.mp4" poster="${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[1]}"></video>`:`<img class="ph${TXT.has(g[0])?' txt':''}" src="${g[0]}.jpg" alt="${g[1]}">`}<span class="cap">${g[1]}</span></div>`).join('')}</div>`:`<img class="ph${TXT.has(l[4])?' txt':''}" src="${l[4]}.jpg" alt="${l[5]}"><span class="cap">${l[5]}</span>`};
 const igRun=()=>{const f=$('#igf'),u=$('#igu');if(!f)return;const pts=[[19,0],[35,84],[50,163]];let k=0;const t=setInterval(()=>{k++;if(k>=pts.length){clearInterval(t);return}f.textContent=pts[k][0]+'K';u.textContent='+'+pts[k][1]+'%'},700)};
 new MutationObserver(()=>{if($('#igf')&&!$('#igf').dataset.run){$('#igf').dataset.run=1;igRun()}}).observe($('#lpic'),{childList:true});
 st.addEventListener('click',e=>{const b=e.target.closest('button');if(b){clearInterval(tmr);tmr=null;$('#play').textContent='▶ Play the launch';ls(+b.dataset.i)}});
@@ -478,7 +478,7 @@ const N=[{h:'The artist gets the spotlight. Somebody has to make sure the spotli
  imgs:[['elevator','Work on the go between client venues']],x:[['The result','15% cost savings from my own vendor negotiations and budget control.','var(--butter)'],['The bonus','New team members got up to speed faster, thanks to the SOPs.','var(--mint)'],['In one line','Five calendars, one spreadsheet, and no client ever left waiting on another.','var(--lilac)']]}];
 const seen=new Set();
 const nb=i=>{const n=N[i];seen.add(i);$$('#objs .obj').forEach(o=>{o.setAttribute('aria-pressed',o.dataset.i==i);if(seen.has(+o.dataset.i))o.classList.add('seen')});
- $('#brief').innerHTML=`<div class="brief"><p class="hook">${n.h}</p><div class="bmeta">${n.m.map(x=>`<span>${x}</span>`).join('')}</div><div class="bgrid"><div><p style="margin:0;font-size:17px">${n.b}</p><div class="nprog"><i id="np"></i></div><ol class="ros" id="ros">${n.r.map((r,k)=>`<li data-k="${k}" style="animation-delay:${k*.12}s"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><button class="btn alt" id="nplay" style="margin-top:16px">▶ Play the night</button></div><div class="side">${(n.imgs||[]).length?`<div class="sgal">${n.imgs.map(g=>`<div>${g[2]?`<video src="assets/${g[0]}.mp4" poster="assets/${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[1]}"></video>`:`<img class="ph" src="assets/${g[0]}.jpg" alt="${g[1]}">`}<span class="cap">${g[1]}</span></div>`).join('')}</div>`:''}${n.x.map(x=>`<div class="box" style="--c:${x[2]}"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div></div></div>`;
+ $('#brief').innerHTML=`<div class="brief"><p class="hook">${n.h}</p><div class="bmeta">${n.m.map(x=>`<span>${x}</span>`).join('')}</div><div class="bgrid"><div><p style="margin:0;font-size:17px">${n.b}</p><div class="nprog"><i id="np"></i></div><ol class="ros" id="ros">${n.r.map((r,k)=>`<li data-k="${k}" style="animation-delay:${k*.12}s"><b>${r[0]}</b><span>${r[1]}</span></li>`).join('')}</ol><button class="btn alt" id="nplay" style="margin-top:16px">▶ Play the night</button></div><div class="side">${(n.imgs||[]).length?`<div class="sgal">${n.imgs.map(g=>`<div>${g[2]?`<video src="${g[0]}.mp4" poster="${g[0]}_poster.jpg" autoplay muted loop playsinline aria-label="${g[1]}"></video>`:`<img class="ph" src="${g[0]}.jpg" alt="${g[1]}">`}<span class="cap">${g[1]}</span></div>`).join('')}</div>`:''}${n.x.map(x=>`<div class="box" style="--c:${x[2]}"><h4>${x[0]}</h4><p>${x[1]}</p></div>`).join('')}</div></div></div>`;
  $('#rcount').textContent=`${seen.size} of 3 opened`;$$('#rdots i').forEach((d,k)=>d.classList.toggle('on',k<seen.size));
  if(seen.size==3&&!$('#rdone').textContent){$('#rdone').textContent='You read all three. That\'s the kind of attention to detail I bring to every show ✦';boom()}};
 let ntm=null;const nstep=k=>{$$('#ros li').forEach(l=>l.classList.toggle('act',+l.dataset.k==k));$('#np').style.width=((k+1)/$$('#ros li').length*100)+'%'};
@@ -503,7 +503,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#lb'))return;const v=
 lb.addEventListener('click',e=>{if(e.target===lv)return;lb.classList.remove('on');lv.pause()});document.addEventListener('keydown',e=>{if(e.key=='Escape'){lb.classList.remove('on');lv.pause()}});
 
 // résumé viewer
-$('#resbtn').addEventListener('click',e=>{e.preventDefault();li.src='assets/resume_page.jpg';li.classList.add('doc');$('#lbback').hidden=false;li.alt='Bhavika R. Arora résumé';li.hidden=false;lv.hidden=true;lv.pause();lb.classList.add('on');lb.scrollTop=0});
+$('#resbtn').addEventListener('click',e=>{e.preventDefault();li.src='resume_page.jpg';li.classList.add('doc');$('#lbback').hidden=false;li.alt='Bhavika R. Arora résumé';li.hidden=false;lv.hidden=true;lv.pause();lb.classList.add('on');lb.scrollTop=0});
 
 // copy email
 $('#copy').addEventListener('click',async()=>{const t=$('#cpt');try{await navigator.clipboard.writeText('arora.bh@northeastern.edu');t.textContent='Copied! Talk soon ✦'}catch(e){t.textContent='arora.bh@northeastern.edu'}setTimeout(()=>t.textContent='arora.bh@northeastern.edu',2200);boom()});
